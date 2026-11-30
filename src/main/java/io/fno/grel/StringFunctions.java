@@ -196,7 +196,8 @@ public class StringFunctions {
      * Character indexes start from zero,
      * and a negative index counts from the end of the string.
      * A start beyond the end of the string gives no value (null),
-     * as RML-FNML's test case RMLFNMLTC0008 expects.
+     * as RML-FNML's test case RMLFNMLTC0008 expects;
+     * OpenRefine gives the empty string there.
      *
      * @param s    string
      * @param from character index from
