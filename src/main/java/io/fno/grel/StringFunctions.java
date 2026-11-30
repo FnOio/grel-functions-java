@@ -193,14 +193,17 @@ public class StringFunctions {
      * Returns the substring of `s` starting from character index `from` upto the end of the string `s`.
      * For example, `substring("profound", 3)` returns the string `found`.
      * <p>
-     * Character indexes start from zero.
+     * Character indexes start from zero,
+     * and a negative index counts from the end of the string.
+     * A start beyond the end of the string gives no value (null),
+     * as RML-FNML's test case RMLFNMLTC0008 expects.
      *
      * @param s    string
      * @param from character index from
-     * @return substring
+     * @return substring, or null for a start beyond the end
      */
     public static String substring(String s, Integer from) {
-        return s.substring(from);
+        return substring(s, from, s.length());
     }
 
     /**
@@ -210,14 +213,22 @@ public class StringFunctions {
      * Character indexes start from zero.
      * Negative character indexes are understood as counting from the end of the string.
      * For example, `substring("profound", 1, -1)` returns the string `rofoun`.
+     * A start beyond the end of the string gives no value (null);
+     * an end beyond it stops at the end, and an end before the start gives the empty string.
      *
      * @param s    string
      * @param from character index from
      * @param to   character index upto
-     * @return substring
+     * @return substring, or null for a start beyond the end
      */
     public static String substring(String s, Integer from, Integer to) {
-        return s.substring(from, to);
+        int length = s.length();
+        int start = from < 0 ? Math.max(0, length + from) : from;
+        if (start > length) {
+            return null;
+        }
+        int end = Math.min(length, to < 0 ? Math.max(0, length + to) : to);
+        return end < start ? "" : s.substring(start, end);
     }
 
     /**

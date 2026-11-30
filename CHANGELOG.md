@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+### Changed
+- HANDBOOK: the agent request contract follows the software-handbook contract of 2026-11-30.
+
+### Fixed
+- `substring` counts a negative index from the end of the string, gives no value (null) for a start beyond its end, and stops an end beyond it at the end.
+
 ## [0.11.1] - 2026-10-13
 
 ### Changed

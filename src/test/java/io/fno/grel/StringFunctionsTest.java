@@ -87,6 +87,10 @@ public class StringFunctionsTest {
         String input = "Ones";
         String output = StringFunctions.substring(input, 1);
         assertEquals("nes", output);
+        assertEquals("es", StringFunctions.substring(input, -2));
+        assertEquals("", StringFunctions.substring(input, 4));
+        // RML-FNML RMLFNMLTC0008: a start beyond the end gives no value
+        assertNull(StringFunctions.substring(input, 1000));
     }
 
     @Test
@@ -136,6 +140,9 @@ public class StringFunctionsTest {
         String input = "Ones";
         String output = StringFunctions.substring(input, 1, 3);
         assertEquals("ne", output);
+        assertEquals("rofoun", StringFunctions.substring("profound", 1, -1));
+        assertEquals("nes", StringFunctions.substring(input, 1, 1000));
+        assertEquals("", StringFunctions.substring(input, 3, 1));
     }
 
     @Test
