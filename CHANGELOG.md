@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Fixed
 - `substring` counts a negative index from the end of the string, gives no value (null) for a start beyond its end, and stops an end beyond it at the end.
+- `slice` and `get` on strings count a negative index from the end too, and give the empty string for a start beyond the end, as OpenRefine does.
 
 ## [0.11.1] - 2026-10-13
 

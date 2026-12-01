@@ -223,11 +223,27 @@ public class StringFunctions {
      * @return substring, or null for a start beyond the end
      */
     public static String substring(String s, Integer from, Integer to) {
+        return start(s, from) > s.length() ? null : slice(s, from, to);
+    }
+
+    /** The character index that {@code from} names: counted from the end when negative. */
+    private static int start(String s, int from) {
+        return from < 0 ? Math.max(0, s.length() + from) : from;
+    }
+
+    /**
+     * <a href="https://docs.openrefine.org/manual/grelfunctions#slices-n-from-n-to-optional">slice</a>
+     * <br>
+     * Identical to substring() in relation to strings, except that a start beyond the end of the string gives the
+     * empty string, as in OpenRefine.
+     * @param s    string
+     * @param from character index from
+     * @param to   character index upto
+     * @return substring
+     */
+    public static String slice(String s, Integer from, Integer to) {
         int length = s.length();
-        int start = from < 0 ? Math.max(0, length + from) : from;
-        if (start > length) {
-            return null;
-        }
+        int start = start(s, from);
         int end = Math.min(length, to < 0 ? Math.max(0, length + to) : to);
         return end < start ? "" : s.substring(start, end);
     }
@@ -235,50 +251,38 @@ public class StringFunctions {
     /**
      * <a href="https://docs.openrefine.org/manual/grelfunctions#slices-n-from-n-to-optional">slice</a>
      * <br>
-     * Identical to substring() in relation to strings.
-     * @param s    string
-     * @param from character index from
-     * @param to   character index upto
-     * @return substring
-     */
-    public static String slice(String s, Integer from, Integer to) {
-        return substring(s, from ,to);
-    }
-
-    /**
-     * <a href="https://docs.openrefine.org/manual/grelfunctions#slices-n-from-n-to-optional">slice</a>
-     * <br>
-     * Identical to substring() in relation to strings.
+     * Identical to substring() in relation to strings, except that a start beyond the end of the string gives the
+     * empty string, as in OpenRefine.
      * @param s    string
      * @param from character index from
      * @return substring
      */
     public static String slice(String s, Integer from) {
-        return substring(s, from);
+        return slice(s, from, s.length());
     }
 
     /**
      * <a href="https://docs.openrefine.org/manual/grelfunctions#slices-n-from-n-to-optional">get</a>
-     * Identical to substring() in relation to strings.
+     * Identical to slice() in relation to strings.
      * @param s    string
      * @param from character index from
      * @param to   character index upto
      * @return substring
      */
     public static String get(String s, Integer from, Integer to) {
-        return substring(s, from ,to);
+        return slice(s, from, to);
     }
 
     /**
      * <a href="https://docs.openrefine.org/manual/grelfunctions#slices-n-from-n-to-optional">get</a>
      * <br>
-     * Identical to substring() in relation to strings.
+     * Identical to slice() in relation to strings.
      * @param s    string
      * @param from character index from
      * @return substring
      */
     public static String get(String s, Integer from) {
-        return substring(s, from);
+        return slice(s, from);
     }
 
     /**

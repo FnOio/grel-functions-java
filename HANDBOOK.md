@@ -73,7 +73,13 @@ Design principles:
 
 - Every function is a `public static` method, so an FnO function handler can call it without instantiating a class.
 - Parameters and return types use Java wrapper classes (`Integer`, `Boolean`, ...) instead of primitives, because the FnO function handler handles classes only.
-- Function semantics and Javadoc descriptions follow the GREL documentation. One deviation follows the RML-FNML test cases: `substring` gives no value (null) for a start beyond the end of the string, where OpenRefine clamps the start and gives the empty string, since RMLFNMLTC0008 expects no value and RMLFNMLTC0007 the empty string for a start at the end. It counts negative indexes from the end, as OpenRefine does.
+- Function semantics and Javadoc descriptions follow the GREL documentation.
+  One deviation follows the RML-FNML test cases:
+  `substring` gives no value (null) for a start beyond the end of the string,
+  where OpenRefine clamps the start and gives the empty string,
+  since RMLFNMLTC0008 expects no value and RMLFNMLTC0007 the empty string for a start at the end.
+  `slice` and `get` keep OpenRefine's empty string.
+  All three count negative indexes from the end, as OpenRefine does.
 - The two-argument `ControlsFunctions.ifThenElse` overload exercises function-agent's overload resolution: function-agent selects it when a call to `grel:controls_if` omits the optional `eFalse` parameter.
 
 Runtime dependencies are Apache `commons-lang3`, `commons-text` and `commons-codec`.
