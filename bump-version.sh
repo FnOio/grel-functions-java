@@ -34,6 +34,9 @@ echo "Changing version to $VERSION"
 echo 'Updating pom.xml...'
 mvn versions:set -DnewVersion=$VERSION -DgenerateBackupPoms=false
 
+echo 'Checking that the dependencies are releases...'
+mvn -q org.apache.maven.plugins:maven-enforcer-plugin:3.5.0:enforce -Drules=requireReleaseDeps
+
 echo 'Updating README.md...'
 # JitPack names the version after the tag, so the README snippet carries the `v` prefix.
 sed -i -e "s|<version>.*<\/version>|<version>v$VERSION</version>|" README.md

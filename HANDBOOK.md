@@ -73,13 +73,8 @@ Design principles:
 
 - Every function is a `public static` method, so an FnO function handler can call it without instantiating a class.
 - Parameters and return types use Java wrapper classes (`Integer`, `Boolean`, ...) instead of primitives, because the FnO function handler handles classes only.
-- Function semantics and Javadoc descriptions follow the GREL documentation.
-  One deviation follows the RML-FNML test cases:
-  `substring` gives no value (null) for a start beyond the end of the string,
-  where OpenRefine clamps the start and gives the empty string,
-  since RMLFNMLTC0008 expects no value and RMLFNMLTC0007 the empty string for a start at the end.
-  `slice` and `get` keep OpenRefine's empty string.
-  All three count negative indexes from the end, as OpenRefine does.
+- Function semantics and Javadoc descriptions follow OpenRefine's GREL documentation,
+  also where an RML-FNML test case expects otherwise: such a case is reported upstream.
 - The two-argument `ControlsFunctions.ifThenElse` overload exercises function-agent's overload resolution: function-agent selects it when a call to `grel:controls_if` omits the optional `eFalse` parameter.
 
 Runtime dependencies are Apache `commons-lang3`, `commons-text` and `commons-codec`.
@@ -122,5 +117,7 @@ Tests are plain unit tests: each test class (for example `StringFunctionsTest`) 
 ## Release process
 
 [RELEASE.md](RELEASE.md) holds the steps, performed with `bump-version.sh`.
+
+Before it commits, `bump-version.sh` checks that no dependency is a `-SNAPSHOT`.
 
 `pom.xml` holds the plain version (`X.Y.Z`); the tag carries a `v` prefix (`vX.Y.Z`). JitPack builds the artifact from the GitHub tag with the JDK set in `jitpack.yml` and names the version after the tag, so consumers depend on `vX.Y.Z`.

@@ -9,10 +9,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Changed
 - HANDBOOK: the agent request contract follows the software-handbook contract of 2026-11-30.
+- `bump-version.sh` stops on a `-SNAPSHOT` dependency.
 
 ### Fixed
-- `substring` counts a negative index from the end of the string, gives no value (null) for a start beyond its end, and stops an end beyond it at the end.
-- `slice` and `get` on strings count a negative index from the end too, and give the empty string for a start beyond the end, as OpenRefine does.
+- `substring`, and `slice` and `get` on strings, count a negative index from the end of the string, give the empty string for a start beyond its end, and stop an end beyond it at the end, as OpenRefine does.
 
 ## [0.11.1] - 2026-10-13
 

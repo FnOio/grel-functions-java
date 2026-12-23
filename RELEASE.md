@@ -8,6 +8,7 @@ Step-by-step instructions for publishing a release. [HANDBOOK.md](HANDBOOK.md) (
 - bash (Git Bash on Windows), Maven, Java 17 or later, and `changefrog` (`npm install -g changefrog`), which writes the version section of `CHANGELOG.md`.
 - Push access to `origin` (https://gitlab.ilabt.imec.be/KNoWS/fno/lib/grel-functions-java).
 - You are on `development`, up to date with `origin/development`, with a clean working tree.
+- The dependencies are releases, not `-SNAPSHOT`s: `bump-version.sh` stops otherwise.
 - The tests pass: `mvn verify`.
 - `./sync-descriptions.sh --check` reports that `functions_grel.ttl` is a grel-functions-fno release.
 - `## Unreleased` in `CHANGELOG.md` lists everything since the last release.
