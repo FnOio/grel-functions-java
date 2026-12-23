@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ## Unreleased
 
+## [0.11.2] - 2026-12-23
+
 ### Changed
 - HANDBOOK: the agent request contract follows the software-handbook contract of 2026-11-30.
 - `bump-version.sh` stops on a `-SNAPSHOT` dependency.
@@ -160,6 +162,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 - removed deprecated GREL functions
 
+[0.11.2]: https://github.com/FnOio/grel-functions-java/compare/v0.10.1..v0.10.2
 [0.11.1]: https://github.com/FnOio/grel-functions-java/compare/v0.10.1..v0.10.2
 [0.11.0]: https://github.com/FnOio/grel-functions-java/compare/v0.10.1..v0.10.2
 [0.10.2]: https://github.com/FnOio/grel-functions-java/compare/v0.10.1..v0.10.2
